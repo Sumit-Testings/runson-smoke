@@ -1,0 +1,10 @@
+name: smoke
+on: workflow_dispatch
+jobs:
+  hello:
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/env=test
+    steps:
+      - run: |
+          echo "hello from a RunsOn v4 runner"
+          uname -a; nproc; free -m | head -2
+          curl -s http://169.254.169.254/latest/meta-data/instance-type || true
