@@ -1,0 +1,10 @@
+name: docker-build
+on: workflow_dispatch
+jobs:
+  docker:
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/env=test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          printf 'FROM alpine:3.20\nRUN echo built-on-runson > /out.txt\nCMD cat /out.txt\n' > Dockerfile
+          docker build -t smoke . && docker run --rm smoke

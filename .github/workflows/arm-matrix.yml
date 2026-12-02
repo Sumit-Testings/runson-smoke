@@ -1,0 +1,10 @@
+name: arm-matrix
+on: workflow_dispatch
+jobs:
+  matrix:
+    strategy:
+      matrix:
+        runner: [2cpu-linux-x64, 2cpu-linux-arm64]
+    runs-on: runs-on=${{ github.run_id }}/runner=${{ matrix.runner }}/env=test
+    steps:
+      - run: echo "arch=$(uname -m) cpus=$(nproc)"

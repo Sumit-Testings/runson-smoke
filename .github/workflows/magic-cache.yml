@@ -1,0 +1,15 @@
+name: magic-cache
+on: workflow_dispatch
+jobs:
+  cache:
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64/extras=s3-cache/env=test
+    steps:
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: blob
+          key: smoke-cache-${{ github.run_id }}
+          restore-keys: smoke-cache-
+      - run: |
+          echo "cache-hit=${{ steps.c.outputs.cache-hit }}"
+          mkdir -p blob && head -c 50000000 /dev/urandom > blob/data.bin && ls -la blob
